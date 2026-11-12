@@ -1,0 +1,3 @@
+.claude/hooks/.state/
+.claude/hooks/__pycache__/
+.claude/settings.local.json
