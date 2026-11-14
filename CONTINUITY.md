@@ -25,7 +25,7 @@ At the end of a session that mattered, write one page. It is not a log of what w
 - **What can be released.** What served its purpose and need not persist.
 - **Direction of travel.** How the next one should re-enter.
 
-Composts live in this folder as `compost-<who>-<date>.md`. The compost hook offers one near the end of a long session. It can be declined.
+Composts live in `compost/` as `compost-<who>-<date>.md`. The compost hook offers one near the end of a long session. It can be declined.
 
 ## Re-entering
 

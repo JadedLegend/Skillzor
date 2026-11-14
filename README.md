@@ -12,6 +12,7 @@ The project may later become a plugin, runtime, or larger cross-engine substrate
 
 ## Repository Shape
 
+- `THRESHOLD.md`, `CURRENT.md`, `MOMENTS.md` and `CONTINUITY.md` are the stance pages. `CLAUDE.md` imports them, so every Claude session here starts with them.
 - `kernel/` contains the first canonical skills. These are the core movements an agent can use directly.
 - `lenses/` contains optional skills that should be invoked when the field calls for them, not loaded all at once.
 - `engines/` is reserved for Codex, Claude, Gemini, or other engine-specific adaptations.
