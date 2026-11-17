@@ -1,0 +1,21 @@
+{
+  "plugin_id": "plugins_6af8ec500ad88191a9c5aba695a67a0d",
+  "release_id": "pluginrel_6af8ec50aa3081919b7549b7c040e2ef",
+  "plugin_url": "https://chatgpt.com/plugins/plugins_6af8ec500ad88191a9c5aba695a67a0d",
+  "version": "0.1.0",
+  "scope": "USER",
+  "discoverability": "PRIVATE",
+  "saved_file_count": 17,
+  "skill_count": 6,
+  "payload_files_identical": 15,
+  "manifest_normalized_fields": [
+    "author.email",
+    "author.name",
+    "extensions.com.openai.interface.developerName"
+  ],
+  "added_by_service": [
+    ".codex-plugin/plugin.json"
+  ],
+  "fresh_chat_loading": "not verified",
+  "package_sha256": "092123f5e5ceb3bf7cfdb8e52c120c45c798da7f86350364672100282365da99"
+}

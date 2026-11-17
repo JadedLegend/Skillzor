@@ -1,0 +1,34 @@
+{
+  "archive": "C:\\Users\\aLLIEDiNTENT\\.codex\\visualizations\\2026\\11\\14\\01a1dc1e-0893-7312-b9d5-563ef1cc9ba4\\skillzor-artifacts\\skillzor-0.1.0.zip",
+  "sha256": "092123f5e5ceb3bf7cfdb8e52c120c45c798da7f86350364672100282365da99",
+  "files": 16,
+  "skills": [
+    {
+      "name": "constriction-as-communion",
+      "description": "Make a draft or explanation clearer and less burdensome to receive while preserving its essential complexity, exact terms, and open questions. Use for editing or translation where a generic summary would flatten the author's meaning."
+    },
+    {
+      "name": "deep-engage",
+      "description": "Read unfamiliar, dense, or nonlinear project material before proposing changes. Use when the user asks to understand a document collection, enter an old project, or work from a conceptual source whose structure could be lost through a familiar template."
+    },
+    {
+      "name": "matter-before-meaning",
+      "description": "Verify concrete claims about files, edits, fixes, Git, installation, deployment, or completion. Use when reporting what an action actually accomplished, checking a previous success claim, or orienting someone among folders, programs, and remotes."
+    },
+    {
+      "name": "paradox-presence",
+      "description": "Work with conflicting values, requirements, or interpretations without prematurely forcing agreement. Use when the user wants to explore a real tension, preserve two important commitments, or resist a tidy conclusion that erases part of the problem."
+    },
+    {
+      "name": "resonance-attunement",
+      "description": "Preserve the user's exact words, distinctions, and corrections while translating nonlinear or metaphor-rich ideas into usable language. Use when the user says the assistant missed the point, rejects a familiar label, or needs an explanation connected to their own framing."
+    },
+    {
+      "name": "skillzor",
+      "description": "Get oriented in Skillzor or choose the relevant practice when the user asks how to use this bundle. Routes to five distinct skills for unfamiliar material, exact language, constriction, contradiction, and verified action."
+    }
+  ],
+  "local_links_checked": 9,
+  "checks": "JSON, YAML, identity, metadata, contained references, exact archive bytes",
+  "limitations": "Packaging checks do not prove discovery or behavior in a fresh user session."
+}
