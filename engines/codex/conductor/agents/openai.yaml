@@ -1,0 +1,4 @@
+interface:
+  display_name: "Conductor"
+  short_description: "Astra leads, Luna builds, Terra and Sol review"
+  default_prompt: "Use $conductor to plan this build with me, then have Luna code it and Terra and Sol review it."
