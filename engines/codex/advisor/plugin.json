@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "advisor",
+  "version": "0.1.0",
+  "description": "Astra directs building, brainstorming, and review with a bounded subagent budget.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Advisor",
+        "shortDescription": "Astra-led collaboration",
+        "category": "Productivity",
+        "defaultPrompt": "Use Advisor to brainstorm on medium."
+      }
+    }
+  }
+}

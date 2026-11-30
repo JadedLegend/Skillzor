@@ -1,0 +1,6 @@
+interface:
+  display_name: Advisor
+  short_description: Build, brainstorm, and review with Astra
+  default_prompt: Use Advisor to brainstorm on medium.
+policy:
+  allow_implicit_invocation: false
