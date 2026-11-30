@@ -1,0 +1,1 @@
+{"action": "create", "reason": "Conductor was finished as a source folder plus a zip, and the install step was left to the user through Customize. That hand-off pattern will recur for every Skillzor skill, so it belongs in one place rather than being re-explained.", "evidence": "references/evidence-db3daeed0ea153ab00b70be214e1f9c9a49271bf42c23be3e9dc0cf619103be2.md"}

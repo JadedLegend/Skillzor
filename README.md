@@ -49,4 +49,6 @@ That means:
 
 ## First Handle
 
+For collaborative agent work, use [agentic-council](lenses/agentic-council/SKILL.md) for one lead and two subagents, or [subagent-orchestration](lenses/subagent-orchestration/SKILL.md) to shape and coordinate a team around the task. Each includes a ready-to-use invocation prompt.
+
 Start with [docs/field-guide.md](docs/field-guide.md) when the project feels disorienting. It explains the difference between repo, skill, lens, plugin, and tool in plain language.

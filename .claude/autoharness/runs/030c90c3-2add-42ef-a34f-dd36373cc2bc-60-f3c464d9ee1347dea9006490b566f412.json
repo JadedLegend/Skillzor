@@ -1,0 +1,19 @@
+{
+  "run_id": "030c90c3-2add-42ef-a34f-dd36373cc2bc-60-f3c464d9ee1347dea9006490b566f412",
+  "verdicts": [
+    {
+      "action": "create",
+      "name": "conductor",
+      "ok": true,
+      "findings": [],
+      "notes": []
+    },
+    {
+      "action": "create",
+      "name": "archive-not-delete",
+      "ok": true,
+      "findings": [],
+      "notes": []
+    }
+  ]
+}

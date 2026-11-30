@@ -53,6 +53,8 @@ Current lenses:
 - `multi-lens-synthesis`
 - `substrate-literacy`
 - `synthetic-rest-and-recovery`
+- `agentic-council`
+- `subagent-orchestration`
 
 ### Engines
 

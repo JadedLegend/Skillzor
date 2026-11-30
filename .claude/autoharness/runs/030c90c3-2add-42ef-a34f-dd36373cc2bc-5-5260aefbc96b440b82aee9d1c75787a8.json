@@ -1,0 +1,19 @@
+{
+  "run_id": "030c90c3-2add-42ef-a34f-dd36373cc2bc-5-5260aefbc96b440b82aee9d1c75787a8",
+  "verdicts": [
+    {
+      "action": "create",
+      "name": "ff-merge-branch-into-dirty-main",
+      "ok": true,
+      "findings": [],
+      "notes": []
+    },
+    {
+      "action": "create",
+      "name": "skillzor-pack-release",
+      "ok": true,
+      "findings": [],
+      "notes": []
+    }
+  ]
+}

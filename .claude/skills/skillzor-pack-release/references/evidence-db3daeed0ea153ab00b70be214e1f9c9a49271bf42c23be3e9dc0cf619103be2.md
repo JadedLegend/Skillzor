@@ -1,0 +1,1 @@
+Final assistant message: "Conductor is built and checked. The zip is ready for you to add to Skillzor through Customize: [conductor-skill.zip](skillzor-artifacts/conductor-skill.zip). The source is in engines/claude/conductor" and "Two things are left for you: - Add [conductor-skill.zip](skillzor-artifacts/conductor-skill.zip) to Skillzor through Customize."
