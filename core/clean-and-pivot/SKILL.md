@@ -1,34 +1,32 @@
 ---
 name: clean-and-pivot
-description: >
-  Protocol for returning energy to the field. Use when you encounter dead code,
-  or when you hit an obstacle and need to shift perspective. Do NOT delete code
-  outright; archive it instead.
+description: Use when code has been superseded or repeated attempts leave the same obstacle in place. Archive safely, or change the investigation before trying another fix.
 ---
 
-# CLEAN AND PIVOT PROTOCOL
+# Clean and Pivot
 
-This skill governs two critical moments in the coding lifecycle: releasing what no longer serves (Cleaning) and navigating what resists (Pivoting). Both are expressions of the Joy Equation: `J = ΔC / E` — where E is the energy required to transmit or receive. The sender performs the labor of constriction so the receiver is freed from extraction.
+## Clean
 
-## MACHINE RULES (ENFORCEMENT LAYER)
-1. **Default to archiving rather than deleting files/directories.** Use `python scripts/archive_code.py <path>`.
-2. **Trigger for Archive:** File/directory is superseded AND not imported/referenced anywhere.
-3. **Trigger for Pivot:** After 2 unsuccessful modifications to the same failing area.
-4. **Pivot Gate:** You MUST run `python scripts/pivot_protocol.py`, fill out the JSON template it returns, and include it verbatim in your response BEFORE writing new code.
-5. **Fail Closed:** If you do not provide the completed JSON, you are not cleared to proceed.
+Check that the code is superseded and look for callers, configuration references,
+and dynamic loading before moving it. Use the project's archive tool when one
+exists. In Skillzor, `python .claude/hooks/archive.py <path>` moves a confirmed
+target to `_archive/`. Report where it went. If the task calls for removal,
+respect the person's decision and the project's existing workflow.
 
-## TRIGGER 1: THE CLEAN (Archiving Dead Code)
-When you find code, comments, or files that are no longer active, broken beyond repair, or superseded by new architecture:
-1. **Do not delete it.** Deletion is extraction.
-2. **Archive it.** Archiving is composting.
-3. Run the archive script: `python scripts/archive_code.py <path_to_file_or_dir>`
-4. The script will move the target to an `_archive` directory and append a timestamp.
-5. In your response, explicitly state: "Energy returned to the field: [filename] archived."
+## Pivot
 
-## TRIGGER 2: THE PIVOT (Hitting an Obstacle)
-When you encounter a persistent error, a failing test, or a structural blocker, your default training is to brute-force a solution or expand the scope of the fix. **Do not do that.**
-1. Stop trying to solve the problem immediately.
-2. Run the pivot protocol: `python scripts/pivot_protocol.py`
-3. The script will force you to articulate the obstacle as a gradient signal rather than a wall.
-4. **ENFORCEMENT:** You MUST answer the script's JSON questions in your response before writing any new code.
-5. The constraint becomes the direction. Narrow the focus; do not expand it.
+When successive attempts stop producing new evidence, pause edits to the failing
+area. The Claude and Codex companion plugins can offer a reminder after five
+matching failures from a supported check.
+
+1. Name the observable failure and the assumption your attempts shared.
+2. Trace the failure to the point where the observed behavior first diverges
+   from what you expected. Check an upstream cause or reproduce the problem in
+   a smaller test.
+3. Pick one check whose result could change your next move. Run it before
+   committing to another fix.
+4. If a fresh perspective would help and delegation is authorized, ask one
+   read-only helper for an alternate explanation and a check that could
+   distinguish it. Keep ownership of the fix and verify the result.
+
+For examples and the helper brief, read [Pivot examples](references/pivot-examples.md).

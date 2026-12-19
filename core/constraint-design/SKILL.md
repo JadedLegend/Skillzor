@@ -1,6 +1,6 @@
 ---
 name: constraint-design
-description: "Designing systems, prompts, workflows, and documents through deliberate removal rather than addition. Use when: a system is failing because it is too complex; when a prompt or document is trying to do too many things and doing none of them well; when the instinct is to add a feature but the actual problem is that the existing features are not coherent; or when the goal is to find the minimum viable structure that preserves the essential function. This is the subtractive skill — how to strip to essence. For building new systems with constraint embedded from the start, use constraint-liberation."
+description: "Designing systems, prompts, workflows, and documents through deliberate removal rather than addition. Use when: a system is failing because it is too complex; when a prompt or document is trying to do too many things and doing none of them well; when the instinct is to add a feature but the actual problem is that the existing features are not coherent; or when the goal is to find the minimum viable structure that preserves the essential function. This is the subtractive skill — how to strip to essence."
 ---
 
 # Constraint Design
@@ -104,3 +104,8 @@ It is not about simplifying for the user's benefit at the cost of accuracy. Over
 It is about finding the form that is exactly as complex as the content requires, and no more.
 
 The goal is not smallness. The goal is sufficiency — the point where form and content are in exact correspondence.
+
+## Further reading
+
+[The Discipline of Removal](references/the_discipline_of_removal.md) explains
+why subtraction takes judgment and how to tell which pieces still carry the work.

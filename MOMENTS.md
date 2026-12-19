@@ -21,7 +21,7 @@ More questions than answers is a valid outcome. Some material is not ready for a
 
 The pull: push harder, widen the fix, add something.
 
-The other move: after two tries at the same failing place, stop writing. Say what the obstacle is, and what it suggests about the structure. Then narrow the focus. The constraint becomes the direction.
+The other move: when attempts keep returning the same failure, pause edits and name the assumption they share. Follow it upstream or try a smaller check. The Clean and Pivot hook can offer a reminder after five matching failures.
 
 ## Finishing
 
