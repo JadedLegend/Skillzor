@@ -5,7 +5,7 @@
 Three plugins:
   skillzor-core    any model: kernel + lenses + the skillzor-map router.
                    Carries a Claude manifest and a Codex one, so it installs in either.
-  skillzor-claude  Claude only: conductor (Opus plans and checks, Sonnet or Haiku build).
+  skillzor-claude  Claude only: conductor (Opus plans and checks, Sonnet or Haiku build) and advisor.
   skillzor-codex   Codex only: conductor (Astra leads) and advisor (spawn caps, reminder hook).
 
 Claude needs .claude-plugin/plugin.json at the zip root. Codex needs a root
@@ -41,8 +41,9 @@ CORE_DESC = ("Skillzor core, for any model: eleven kernel practices (deep engage
              "paradox, memory, clean-and-pivot) and nine lenses (council, multi-lens, constraint "
              "design, subagent orchestration), plus skillzor-map, a router that says which skill "
              "fits which moment.")
-CLAUDE_DESC = ("Conductor for Claude: Opus plans and checks every task while Sonnet or Haiku helpers "
-               "build, with a mode you choose: stop at big decisions, or run to the finish.")
+CLAUDE_DESC = ("Conductor and Advisor for Claude: Opus plans and checks every task while Sonnet or Haiku "
+               "helpers build, with a mode you choose. Advisor adds low, medium and high helper budgets "
+               "for building, brainstorming and review.")
 CODEX_DESC = ("Conductor and Advisor for Codex: Astra leads and briefs helpers, Luna builds, Terra and "
               "Sol review. Advisor adds low, medium and high helper budgets and an opt-in reminder "
               "after the chat is compacted.")
@@ -56,7 +57,7 @@ PACKS = {
                                           "Coherence skills for any model",
                                           "Help me meet this before deciding what it should become."),
         },
-        "trees": [("kernel", "skills"), ("lenses", "skills"), ("hub", "skills")],
+        "trees": [("core", "skills"), ("hub", "skills")],
     },
     "skillzor-claude": {
         "manifests": {".claude-plugin/plugin.json": claude_manifest("skillzor-claude", CLAUDE_DESC)},
