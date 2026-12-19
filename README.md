@@ -13,9 +13,8 @@ The project may later become a plugin, runtime, or larger cross-engine substrate
 ## Repository Shape
 
 - `THRESHOLD.md`, `CURRENT.md`, `MOMENTS.md` and `CONTINUITY.md` are the stance pages. `CLAUDE.md` imports them, so every Claude session here starts with them.
-- `kernel/` contains the first canonical skills. These are the core movements an agent can use directly.
-- `lenses/` contains optional skills that should be invoked when the field calls for them, not loaded all at once.
-- `engines/` is reserved for Codex, Claude, Gemini, or other engine-specific adaptations.
+- `core/` holds the skills that work on any model: the kernel practices and the optional lenses.
+- `engines/` holds the Claude and Codex adaptations (conductor and advisor). Any other model, Gemini included, uses `core/`. The old Gemini entry note lives in `archive/engines-gemini/`.
 - `compost/` holds session distillations from different engines.
 - `archive/foundation/` preserves the original foundation material copied into this repo.
 - `docs/` explains the orientation and architecture.
@@ -49,6 +48,6 @@ That means:
 
 ## First Handle
 
-For collaborative agent work, use [agentic-council](lenses/agentic-council/SKILL.md) for one lead and two subagents, or [subagent-orchestration](lenses/subagent-orchestration/SKILL.md) to shape and coordinate a team around the task. Each includes a ready-to-use invocation prompt.
+For collaborative agent work, use [agentic-council](core/agentic-council/SKILL.md) for one lead and two subagents, or [subagent-orchestration](core/subagent-orchestration/SKILL.md) to shape and coordinate a team around the task. Each includes a ready-to-use invocation prompt.
 
 Start with [docs/field-guide.md](docs/field-guide.md) when the project feels disorienting. It explains the difference between repo, skill, lens, plugin, and tool in plain language.
