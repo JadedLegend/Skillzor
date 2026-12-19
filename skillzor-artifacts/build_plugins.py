@@ -1,6 +1,7 @@
 """Build the three Skillzor plugin ZIPs from the current checkout."""
 
 import argparse
+
 import json
 import pathlib
 import zipfile
@@ -40,12 +41,14 @@ CORE_DESC = (
     "constraint design, and working with other agents. Skillzor Map helps you find a practice."
 )
 CLAUDE_DESC = (
-    "Conductor for Claude and a Clean and Pivot reminder when the same check keeps failing."
+    "Conductor and Advisor for Claude, with helper budgets and a Clean and Pivot reminder "
+    "when the same check keeps failing."
 )
 CODEX_DESC = (
     "Conductor and Advisor for Codex, with helper budgets, an optional compaction reminder, "
     "and a Clean and Pivot reminder when the same check keeps failing."
 )
+
 
 PACKS = {
     "skillzor-core": {
@@ -56,7 +59,8 @@ PACKS = {
                                           "Help me meet this before deciding what it should become."),
             ".codex-plugin/plugin.json": codex_local_manifest("skillzor-core", CORE_DESC),
         },
-        "trees": [("core", "skills")],
+        "trees": [("core", "skills"), ("hub", "skills")],
+
     },
     "skillzor-claude": {
         "manifests": {".claude-plugin/plugin.json": claude_manifest("skillzor-claude", CLAUDE_DESC)},
