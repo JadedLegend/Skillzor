@@ -1,10 +1,11 @@
-"""Build the three Skillzor 0.3.0 plugins: each 0.2.0 plugin plus its own Advisor.
+"""Build the three Skillzor plugins: each 0.2.0 plugin plus its own Advisor and the Skillzor icon.
 
     python packs/build_skillzor.py
 
 Reads skillzor-artifacts/skillzor[-claude|-codex]-0.2.0.zip, adds
 packs/advisor/<generic|claude|codex>/SKILL.md as skills/advisor, adds an
-Advisor row to the guide skill and the source map, and bumps the version.
+Advisor row to the guide skill and the source map, adds packs/assets/logo.png
+as the plugin icon, and bumps the version.
 Everything else is copied byte for byte.
 """
 import json
@@ -13,7 +14,9 @@ import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ART = ROOT / "skillzor-artifacts"
-OLD, NEW = "0.2.0", "0.3.0"
+OLD, NEW = "0.2.0", "0.3.1"
+ADVISOR_SINCE = "0.3.0"
+ICON = "./assets/logo.png"
 
 ADVISOR_ROW = ("| A decision, a stuck failure, or finished work would benefit from another model's "
                "view, within a helper budget | [Advisor](../advisor/SKILL.md) |")
@@ -34,8 +37,9 @@ PACKS = {
 def build(name, variant, advisor_words):
     src = ART / f"{name}-{OLD}.zip"
     dst = ART / f"{name}-{NEW}.zip"
+    logo = (ROOT / "packs" / "assets" / "logo.png").read_bytes()
     advisor = (ROOT / "packs" / "advisor" / variant / "SKILL.md").read_bytes().replace(b"\r\n", b"\n")
-    map_row = (f"| Advisor (added in {NEW}) | `packs/advisor/{variant}/` | New. {advisor_words[0].upper() + advisor_words[1:]}, "
+    map_row = (f"| Advisor (added in {ADVISOR_SINCE}) | `packs/advisor/{variant}/` | New. {advisor_words[0].upper() + advisor_words[1:]}, "
                "within a budget of 1, 3 or 5 helpers. Instruction-only: the count lives in the chat, "
                "and the model may start it on its own judgment. |\n")
     # Write to a temporary file and move it into place only when the whole build
@@ -52,6 +56,22 @@ def build(name, variant, advisor_words):
                     manifest["version"] = NEW
                     desc = manifest["description"].rstrip(".")
                     manifest["description"] = desc + ", and Advisor for outside views from other models within a helper budget."
+                    if path.endswith(".claude-plugin/plugin.json"):
+                        manifest["icon"] = ICON
+                    elif path.endswith(".codex-plugin/plugin.json"):
+                        # A local Codex manifest keeps its interface block at the top level.
+                        # Add the icon only to a block that already exists: an icon-only block
+                        # would ship without a name or description, and when there is none the
+                        # Codex service fills it in from the root manifest.
+                        if isinstance(manifest.get("interface"), dict):
+                            manifest["interface"]["logo"] = ICON
+                            manifest["interface"]["composerIcon"] = ICON
+                    else:
+                        interface = (manifest.setdefault("extensions", {})
+                                     .setdefault("com.openai", {})
+                                     .setdefault("interface", {}))
+                        interface["logo"] = ICON
+                        interface["composerIcon"] = ICON
                     data = json.dumps(manifest, indent=2).encode()
                     rewritten.add("plugin.json")
                 elif path == "skillzor/skills/skillzor/SKILL.md":
@@ -72,6 +92,7 @@ def build(name, variant, advisor_words):
                 zout.writestr(info, data)
             zout.writestr("skillzor/skills/advisor/SKILL.md", advisor)
             zout.writestr("skillzor/skills/advisor/agents/openai.yaml", YAML)
+            zout.writestr("skillzor/assets/logo.png", logo)
         missing = REQUIRED - rewritten
         if missing:
             raise ValueError(f"{src.name}: expected entries not found, so not rewritten: {sorted(missing)}")
