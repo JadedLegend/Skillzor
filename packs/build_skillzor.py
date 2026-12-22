@@ -59,7 +59,9 @@ def build(name, variant, advisor_words):
                     if path.endswith(".claude-plugin/plugin.json"):
                         manifest["icon"] = ICON
                     else:
-                        manifest["extensions"]["com.openai"]["interface"]["logo"] = ICON
+                        interface = manifest["extensions"]["com.openai"]["interface"]
+                        interface["logo"] = ICON
+                        interface["composerIcon"] = ICON
                     data = json.dumps(manifest, indent=2).encode()
                     rewritten.add("plugin.json")
                 elif path == "skillzor/skills/skillzor/SKILL.md":
