@@ -58,16 +58,18 @@ def build(name, variant, advisor_words):
                     manifest["description"] = desc + ", and Advisor for outside views from other models within a helper budget."
                     if path.endswith(".claude-plugin/plugin.json"):
                         manifest["icon"] = ICON
+                    elif path.endswith(".codex-plugin/plugin.json"):
+                        # A local Codex manifest keeps its interface block at the top level.
+                        # Add the icon only to a block that already exists: an icon-only block
+                        # would ship without a name or description, and when there is none the
+                        # Codex service fills it in from the root manifest.
+                        if isinstance(manifest.get("interface"), dict):
+                            manifest["interface"]["logo"] = ICON
+                            manifest["interface"]["composerIcon"] = ICON
                     else:
-                        # Codex reads the interface block from the root plugin.json
-                        # (under extensions.com.openai) or from .codex-plugin/plugin.json
-                        # (at the top level). Create it when missing rather than assume it.
-                        if path.endswith(".codex-plugin/plugin.json"):
-                            interface = manifest.setdefault("interface", {})
-                        else:
-                            interface = (manifest.setdefault("extensions", {})
-                                         .setdefault("com.openai", {})
-                                         .setdefault("interface", {}))
+                        interface = (manifest.setdefault("extensions", {})
+                                     .setdefault("com.openai", {})
+                                     .setdefault("interface", {}))
                         interface["logo"] = ICON
                         interface["composerIcon"] = ICON
                     data = json.dumps(manifest, indent=2).encode()
