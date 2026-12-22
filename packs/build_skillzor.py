@@ -59,7 +59,15 @@ def build(name, variant, advisor_words):
                     if path.endswith(".claude-plugin/plugin.json"):
                         manifest["icon"] = ICON
                     else:
-                        interface = manifest["extensions"]["com.openai"]["interface"]
+                        # Codex reads the interface block from the root plugin.json
+                        # (under extensions.com.openai) or from .codex-plugin/plugin.json
+                        # (at the top level). Create it when missing rather than assume it.
+                        if path.endswith(".codex-plugin/plugin.json"):
+                            interface = manifest.setdefault("interface", {})
+                        else:
+                            interface = (manifest.setdefault("extensions", {})
+                                         .setdefault("com.openai", {})
+                                         .setdefault("interface", {}))
                         interface["logo"] = ICON
                         interface["composerIcon"] = ICON
                     data = json.dumps(manifest, indent=2).encode()
