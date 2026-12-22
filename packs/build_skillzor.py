@@ -49,8 +49,10 @@ def build(name, variant, advisor_words):
                 text = data.decode()
                 conductor_row = next(l for l in text.splitlines() if "[Conductor]" in l)
                 text = text.replace(conductor_row, conductor_row + "\n" + ADVISOR_ROW)
-                text = text.replace("plus Conductor for leading a build with helper models.",
-                                    "plus Conductor for leading a build and Advisor for outside views from helper models.")
+                old = "plus Conductor for leading a build with helper models."
+                if old not in text:
+                    raise ValueError(f"{src.name}: guide SKILL.md is missing the sentence: {old}")
+                text = text.replace(old, "plus Conductor for leading a build and Advisor for outside views from helper models.")
                 data = text.encode()
             elif path == "skillzor/SOURCE_MAP.md":
                 text = data.decode()
