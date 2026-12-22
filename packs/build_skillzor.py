@@ -21,6 +21,9 @@ YAML = ('interface:\n  display_name: "Advisor"\n'
         '  short_description: "Outside views from other models, on a budget"\n'
         '  default_prompt: "Use $advisor to get a second view on this, on medium."\n')
 
+# Every source zip must contain these, or the pack would ship half-updated.
+REQUIRED = {"plugin.json", "skillzor/skills/skillzor/SKILL.md", "skillzor/SOURCE_MAP.md"}
+
 PACKS = {
     "skillzor": ("generic", "the lead model keeps control and asks other models for a second view, a bounded build or a review"),
     "skillzor-claude": ("claude", "Opus keeps the lead and asks Sonnet, Haiku or a fresh Opus for a second view, a bounded build or a review"),
@@ -39,6 +42,7 @@ def build(name, variant, advisor_words):
     # succeeded, so a failed build never leaves a partial zip under the real name.
     tmp = dst.with_name(dst.name + ".tmp")
     try:
+        rewritten = set()
         with zipfile.ZipFile(src) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
             for info in zin.infolist():
                 data = zin.read(info)
@@ -49,6 +53,7 @@ def build(name, variant, advisor_words):
                     desc = manifest["description"].rstrip(".")
                     manifest["description"] = desc + ", and Advisor for outside views from other models within a helper budget."
                     data = json.dumps(manifest, indent=2).encode()
+                    rewritten.add("plugin.json")
                 elif path == "skillzor/skills/skillzor/SKILL.md":
                     text = data.decode()
                     conductor_row = next(l for l in text.splitlines() if "[Conductor]" in l)
@@ -58,13 +63,18 @@ def build(name, variant, advisor_words):
                         raise ValueError(f"{src.name}: guide SKILL.md is missing the sentence: {old}")
                     text = text.replace(old, "plus Conductor for leading a build and Advisor for outside views from helper models.")
                     data = text.encode()
+                    rewritten.add(path)
                 elif path == "skillzor/SOURCE_MAP.md":
                     text = data.decode()
                     at = text.index("| Skillzor guide and stance |")
                     data = (text[:at] + map_row + text[at:]).encode()
+                    rewritten.add(path)
                 zout.writestr(info, data)
             zout.writestr("skillzor/skills/advisor/SKILL.md", advisor)
             zout.writestr("skillzor/skills/advisor/agents/openai.yaml", YAML)
+        missing = REQUIRED - rewritten
+        if missing:
+            raise ValueError(f"{src.name}: expected entries not found, so not rewritten: {sorted(missing)}")
     except BaseException:
         tmp.unlink(missing_ok=True)
         raise
